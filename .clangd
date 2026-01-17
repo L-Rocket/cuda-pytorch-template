@@ -1,0 +1,16 @@
+CompileFlags:
+  # 强制将 .cu 文件视为 CUDA 代码
+  Add: [-xcuda, --cuda-path=/usr/local/cuda]
+  
+  # 移除 clangd 不认识的 nvcc 专用参数
+  Remove: 
+    - -forward-unknown-to-host-compiler
+    - --generate-code*
+    - -gencode*
+    - -rdc*
+    - --compiler-options*
+    - -Xcompiler*
+    - -Xcudafe*
+    - --diag_suppress*
+    - --expt-relaxed-constexpr
+    - --expt-extended-lambda
